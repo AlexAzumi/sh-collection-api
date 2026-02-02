@@ -1,6 +1,6 @@
 import express from 'express'
 
-import { sequelize } from './database.ts'
+import { sequelize } from '@sh/database.ts'
 
 const PORT = process.env.PORT || 3000
 

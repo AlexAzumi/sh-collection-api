@@ -1,6 +1,6 @@
 import { Sequelize } from 'sequelize'
 
-import userModel from './models/user.model.ts'
+import userModel from '@sh/models/user.model.ts'
 
 const sequelize = new Sequelize({
   dialect: 'mariadb',
