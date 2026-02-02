@@ -1,5 +1,7 @@
 import { Sequelize } from 'sequelize'
 
+import userModel from './models/user.model.ts'
+
 const sequelize = new Sequelize({
   dialect: 'mariadb',
   host: process.env.DB_HOST ?? 'locahost',
@@ -8,11 +10,16 @@ const sequelize = new Sequelize({
   database: process.env.DB_NAME ?? 'sh-collection',
 })
 
-try {
-  await sequelize.authenticate()
-  console.log('Sequelize: Connection has been established successfully')
-} catch (error) {
-  console.error('Sequelize: Unable to connect to the database:', error)
+const modelDefiners = [userModel]
+
+console.log('Sequelize: Defining models...')
+
+for (const modelDefiner of modelDefiners) {
+  modelDefiner(sequelize)
 }
+
+console.log('Sequelize: Synchronizing models with database...')
+
+sequelize.sync()
 
 export { sequelize }

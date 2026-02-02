@@ -2,13 +2,12 @@
   "name": "sh-collection-api",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "src/index.ts",
   "type": "module",
   "scripts": {
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "dev": "nodemon --watch src --exec ts-node src/server.ts",
-    "lint": "eslint 'src/**/**.ts'"
+    "build": "bun build src/index.ts --outdir dist",
+    "dev": "bun --watch run src/index.ts",
+    "start": "bun run ./dist/index.js"
   },
   "keywords": [],
   "author": "",
@@ -18,6 +17,7 @@
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
     "mariadb": "^3.4.5",
+    "pg-hstore": "^2.3.4",
     "sequelize": "^6.37.7"
   },
   "devDependencies": {
