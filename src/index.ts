@@ -1,6 +1,8 @@
-import express from 'express'
+import express, { type Response } from 'express'
 
 import { sequelize } from '@sh/database.ts'
+
+import routes from '@sh/routes/routes.ts'
 
 const PORT = process.env.PORT || 3000
 
@@ -8,8 +10,9 @@ const app = express()
 
 app.use(express.json())
 
-app.get('/api', (req, res) => {
-  res.json({
+app.use('/api', routes)
+app.get('/api/health', (_, response: Response) => {
+  response.json({
     status: 'Running',
     timestamp: new Date().toISOString(),
   })
