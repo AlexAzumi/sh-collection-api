@@ -9,6 +9,6 @@ const sequelize = new Sequelize({
   models: [__dirname + '/models/**/*.model.ts'],
 })
 
-sequelize.sync({ force: true })
+sequelize.sync()
 
 export { sequelize }
