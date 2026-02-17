@@ -26,16 +26,17 @@ export const validateToken = async (
     const JWT_SECRET = process.env.JWT_SECRET
     const decoded = jwt.verify(token, JWT_SECRET!)
 
-    const isAdmin = await User.findOne({
+    const foundUser = await User.findOne({
       where: { id: (decoded as { id: number }).id },
     })
 
-    request.user = decoded as {
-      id: number
-      email: string
-      username: string
-      isAdmin: boolean
+    request.user = {
+      id: foundUser?.id,
+      email: foundUser?.email ?? '',
+      username: foundUser?.username ?? '',
+      isAdmin: foundUser?.isAdmin ?? false,
     }
+
     next()
   } catch (error) {
     response.status(401).json({ message: 'Invalid token' })

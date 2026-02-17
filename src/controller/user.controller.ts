@@ -63,6 +63,22 @@ export const login = async (request: Request, response: Response) => {
       response.status(401).json({ message: 'Invalid password' })
       return
     }
+
+    const token = jwt.sign(
+      { id: user.id, email: user.email, username: user.username },
+      JWT_SECRET!,
+      {
+        expiresIn: '1d',
+      },
+    )
+
+    return response.status(200).json({
+      id: user.id,
+      email: user.email,
+      username: user.username,
+      isAdmin: user.isAdmin,
+      token: token,
+    })
   } catch (error) {
     console.error(error)
   }
